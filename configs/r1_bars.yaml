@@ -1,0 +1,9 @@
+# R1 (spec section 7): bars + junk, outlook on, fixed roles, 500,000 steps.
+# Screen: DishBrain bars (precooked: hands the module the ball's position relative to the paddle).
+# Everything else is the reference default (src/cortex/config.py).
+name: R1_bars
+screen: bars
+steps: 500000
+outlook: true
+pause_frames: 20
+show_junk: true

@@ -1,0 +1,9 @@
+# R2 (spec section 7): pixels + junk, outlook on, fixed roles, 600,000 steps; judged at 500k.
+# Screen: raw court pixels.
+# Everything else is the reference default (src/cortex/config.py).
+name: R2_pixels
+screen: pixels
+steps: 600000
+outlook: true
+pause_frames: 20
+show_junk: true
