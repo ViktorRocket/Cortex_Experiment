@@ -1,5 +1,7 @@
 # Cortex module, v0.1: DishBrain's learning, rebuilt from base principles
 
+By Viktor Rzhaksynskyi ([@ViktorRocket](https://github.com/ViktorRocket)).
+
 **A self-organising, mostly predictive module that learns to play Pong from nothing but its own prediction errors. There is no score, no reward and no labels.** It was rebuilt in a clean room from a written specification, and it reproduced the original system's results.
 
 - **Version 0.1** (2026-12-17) shows the base functionality.
@@ -198,6 +200,8 @@ The exact order, including who sees what and when, is section 4.13 of the spec.
 Tested on Windows 11 with Python 3.12.8, PyTorch 2.11.0 + CUDA 12.8 and an NVIDIA GTX 1650 (4 GB). One training run needs about 1.6 GB of GPU memory at peak.
 
 ```powershell
+git clone https://github.com/ViktorRocket/Cortex_Experiment.git
+cd Cortex_Experiment
 py -3.12 -m venv .venv
 .venv/Scripts/python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu128
 .venv/Scripts/python.exe -m pip install -e . pytest
@@ -237,6 +241,7 @@ $env:CORTEX_HEAVY_ROOT = "E:\cortex_heavy"
 | `tests/` | Environment rules, step-cycle timing, gradient boundaries, checkpoint round trip |
 | `SPEC_todo/` | The specification and the project's intentions |
 | `docs/NOTES.md` | Build notes: every choice where the spec left room, what was measured, what went wrong |
+| `docs/REFERENCES.md` | References, still being compiled |
 | `reports/` | Calibration, judgements, the pause report, checkpoint hashes |
 | `runs/` | Light logs of the v0.1 runs: console, counts per 1,000 steps, aversion summaries, the queue log, and one aborted launch kept as a record |
 
@@ -248,6 +253,9 @@ $env:CORTEX_HEAVY_ROOT = "E:\cortex_heavy"
   - So are 59 non-obvious details. Several of them look like bugs and must stay.
   - The pass marks were fixed before the runs.
 - **[docs/NOTES.md](docs/NOTES.md):** how the rebuild went, including its flops.
+- **[docs/REFERENCES.md](docs/REFERENCES.md):** DishBrain, and where each technique the module uses comes from.
+  - The list is still incomplete.
+  - Its to-do section covers the wider reading the theory draws on.
 - **[reports/pause_report.md](reports/pause_report.md):** v0.1 against the references, and what came out differently.
 - **[reports/checkpoints.sha256](reports/checkpoints.sha256):** SHA-256 hashes of the three judged checkpoints (0.94 GB each, not in the repository).
   - The hashes tie the exact trained modules to this version's timestamp.
@@ -276,4 +284,4 @@ See [CITATION.cff](CITATION.cff). Please cite the version you used. This is v0.1
 
 ## License
 
-[MIT](LICENSE). Use it for whatever you like, and keep the copyright notice.
+[MIT](LICENSE), © 2026 Viktor Rzhaksynskyi. Use it for whatever you like, and keep the copyright notice.

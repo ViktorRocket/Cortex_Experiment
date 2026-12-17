@@ -4,8 +4,11 @@ title: "Cortex module: DishBrain's learning rebuilt from base principles"
 version: "0.1.0"
 date-released: "2026-12-17"
 authors:
-  - alias: "rzhaksinskyva"
+  - family-names: "Rzhaksynskyi"
+    given-names: "Viktor"
+    alias: "ViktorRocket"
 license: MIT
+repository-code: "https://github.com/ViktorRocket/Cortex_Experiment"
 abstract: >-
   A self-organising, mostly predictive module of 342 local cells that learns to play
   Pong from its own prediction errors only, with no score, reward or labels. It is a
