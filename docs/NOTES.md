@@ -110,6 +110,19 @@ The queue was launched detached on 2026-12-16 at 00:55.
 - Checkpoints (every 50k) and traces are in `D:\work_stuff\Cortex_Expperiment_2_heavy_stuff\clean_rework\runs\`.
 - To stop the queue cleanly: create `runs/<run>/STOP`, which ends the current run with a checkpoint and stops the queue. `scripts/run_plan.py` resumes later.
 
+### Runs finished (2026-12-17 01:14)
+- R1 trained 00:55–11:04 and R2 11:42–23:57, with no stops, resumes or errors. The judgements took 37–39 min each.
+- **R1 passes all 4 marks, and R2 passes both.** Numbers against the references are in `reports/pause_report.md`.
+- What differs from the old runs:
+  - R2 at 500k plays above the parked paddle (31.4% against 24.2%), with 3 modules using the ball;
+  - R2 at 600k is back at parked level, with 2 modules at the top wall;
+  - R1's module 4 covers the upper half at only 27%.
+- **Section 1 item 3:** no attractive phase at any resolution, post hoc. The junk is aversive from the first miss in both runs.
+
+### Packaged as v0.1 (2026-12-17)
+- README, MIT license, CITATION.cff, and SHA-256 hashes of the three judged checkpoints (`reports/checkpoints.sha256`).
+- **Harness only:** `scripts/train.py`, `judge.py` and `run_plan.py` now take the heavy-output root from the environment variable `CORTEX_HEAVY_ROOT`, defaulting to the same folder as before, so the repository runs on other machines. No result changes.
+
 ### Open for the user (from spec 10b)
 - R2 mark 2: confirm "3 of 4 modules".
 - Section 1, item 3, "after a brief attractive phase": section 7 doesn't test it. The judgement reports the first 5k block's aversion, which was already strongly negative in the smoke runs, as in the references.

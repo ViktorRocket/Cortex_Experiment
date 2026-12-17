@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Cortex module: DishBrain's learning rebuilt from base principles"
+version: "0.1.0"
+date-released: "2026-12-17"
+authors:
+  - alias: "rzhaksinskyva"
+license: MIT
+abstract: >-
+  A self-organising, mostly predictive module of 342 local cells that learns to play
+  Pong from its own prediction errors only, with no score, reward or labels. It is a
+  clean-room rebuild from a written specification. On DishBrain-style bars, 4 of 4
+  modules learn to return the ball (58.9% of fresh serves in a frozen test, against
+  24.2% for the best parked paddle); on raw pixels, 3 of 4 modules use the ball; on
+  both screens, the junk screen after a miss becomes aversive to the module's internal
+  drive. Developed with AI assistance (Claude, Anthropic).
+keywords:
+  - DishBrain
+  - predictive processing
+  - continual learning
+  - self-organisation
+  - cortical module
+  - intrinsic motivation

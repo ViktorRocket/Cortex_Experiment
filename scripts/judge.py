@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -18,7 +19,7 @@ from cortex.harness.frozen import frozen_test
 from cortex.harness.judge import judge_r1, judge_r2, play_marks
 from cortex.harness.trace import load_trace
 
-HEAVY_ROOT = Path(r"D:\work_stuff\Cortex_Expperiment_2_heavy_stuff\clean_rework")
+HEAVY_ROOT = Path(os.environ.get("CORTEX_HEAVY_ROOT", r"D:\work_stuff\Cortex_Expperiment_2_heavy_stuff\clean_rework"))
 
 
 def main():

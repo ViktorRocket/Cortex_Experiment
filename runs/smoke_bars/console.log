@@ -1,0 +1,19 @@
+2026-12-16 00:30:16 start smoke_bars: screen=bars steps=6000 config hash 93e48a8caf70 device=NVIDIA GeForce GTX 1650
+2026-12-16 00:31:27 t=1000 14.1 st/s | bounce 0.17 0.18 0.00 0.11 | R +0.15 lam 0.70 strain 0.74 bore 0.00 T 1.00 err 0.457 raw 1.05e-02 inh 0.000 | m1 1.00 1.00 1.00 1.00 ce1 1.173
+2026-12-16 00:32:42 t=2000 13.3 st/s | bounce 0.21 0.19 0.12 0.11 | R +0.35 lam 0.72 strain 0.76 bore 0.00 T 1.00 err 0.120 raw 6.17e-03 inh 0.000 | m1 1.00 1.00 0.98 1.00 ce1 0.828
+2026-12-16 00:33:57 t=3000 13.3 st/s | bounce 0.18 0.11 0.12 0.05 | R +0.16 lam 0.73 strain 0.74 bore 0.00 T 1.00 err 0.490 raw 9.31e-03 inh 0.000 | m1 1.00 0.84 0.93 0.74 ce1 0.929
+2026-12-16 00:35:12 t=4000 13.4 st/s | bounce 0.05 0.17 0.24 0.12 | R +0.36 lam 0.72 strain 0.72 bore 0.00 T 1.00 err 0.125 raw 4.88e-03 inh 0.000 | m1 1.00 0.73 0.93 0.52 ce1 0.327
+2026-12-16 00:36:26 t=5000 junk aversion (miss - hit, SD of calm play, lags 0-19):  -8.60 -11.06  -7.57  -6.56
+2026-12-16 00:36:26 t=5000 13.5 st/s | bounce 0.43 0.12 0.36 0.19 | R -0.30 lam 0.72 strain 0.81 bore 0.00 T 1.00 err 1.354 raw 1.44e-02 inh 0.000 | m1 1.00 0.55 0.81 0.37 ce1 1.111
+2026-12-16 00:36:28 checkpoint at t=5000
+2026-12-16 00:37:43 t=6000 13.1 st/s | bounce 0.18 0.19 0.11 0.11 | R -0.21 lam 0.66 strain 0.73 bore 0.47 T 1.25 err 0.561 raw 1.03e-02 inh 0.000 | m1 1.00 0.80 0.67 0.26 ce1 0.437
+2026-12-16 00:37:45 checkpoint at t=6000
+2026-12-16 00:37:45 finished at t=6000
+2026-12-16 00:38:20 resumed from ck_0006000.pt at t=6000: fresh game, serve seed + 6000
+2026-12-16 00:38:45 checkpoint at t=6300
+2026-12-16 00:38:45 stop file found: stopped cleanly at t=6300
+2026-12-16 00:38:49 resumed from ck_0006300.pt at t=6300: fresh game, serve seed + 6300
+2026-12-16 00:39:42 t=7000 13.3 st/s | bounce 0.27 0.07 0.17 0.08 | R +0.28 lam 0.58 strain 0.73 bore 0.46 T 1.41 err 0.117 raw 1.43e-02 inh 0.000 | m1 1.00 0.79 0.47 0.25 ce1 0.809
+2026-12-16 00:40:56 t=8000 13.5 st/s | bounce 0.12 0.27 0.11 0.11 | R -0.35 lam 0.58 strain 0.76 bore 0.41 T 1.32 err 1.165 raw 1.58e-02 inh 0.000 | m1 1.00 0.56 0.36 0.20 ce1 0.521
+2026-12-16 00:40:58 checkpoint at t=8000
+2026-12-16 00:40:58 finished at t=8000

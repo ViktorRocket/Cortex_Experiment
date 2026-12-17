@@ -1,0 +1,9 @@
+2026-12-16 00:44:01 start smoke_pixels: screen=pixels steps=5000 config hash 2ecf1f1a5698 device=NVIDIA GeForce GTX 1650
+2026-12-16 00:45:12 t=1000 14.0 st/s | bounce 0.17 0.11 0.00 0.05 | R +0.11 lam 0.70 strain 0.73 bore 0.00 T 1.00 err 0.522 raw 7.33e-03 inh 0.000 | m1 1.00 1.00 1.00 1.00 ce1 1.031
+2026-12-16 00:46:28 t=2000 13.3 st/s | bounce 0.12 0.18 0.11 0.00 | R +0.23 lam 0.72 strain 0.75 bore 0.00 T 1.00 err 0.023 raw 2.12e-03 inh 0.000 | m1 1.00 1.00 1.00 1.00 ce1 0.615
+2026-12-16 00:47:43 t=3000 13.3 st/s | bounce 0.25 0.11 0.00 0.05 | R +0.25 lam 0.72 strain 0.73 bore 0.00 T 1.00 err 0.018 raw 1.50e-03 inh 0.000 | m1 0.91 0.79 0.75 1.00 ce1 0.756
+2026-12-16 00:48:58 t=4000 13.3 st/s | bounce 0.29 0.12 0.29 0.27 | R +0.34 lam 0.72 strain 0.71 bore 0.00 T 1.00 err 0.024 raw 1.14e-03 inh 0.000 | m1 0.63 0.61 0.53 1.00 ce1 0.884
+2026-12-16 00:50:14 t=5000 junk aversion (miss - hit, SD of calm play, lags 0-19): -25.50 -14.36 -13.83 -12.57
+2026-12-16 00:50:14 t=5000 13.1 st/s | bounce 0.05 0.24 0.17 0.19 | R +0.07 lam 0.73 strain 0.78 bore 0.00 T 1.00 err 0.577 raw 5.43e-03 inh 0.000 | m1 0.54 0.45 0.47 1.00 ce1 0.682
+2026-12-16 00:50:16 checkpoint at t=5000
+2026-12-16 00:50:16 finished at t=5000

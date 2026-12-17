@@ -1,0 +1,5 @@
+# SHA-256 of the judged v0.1 checkpoints (940,396,617 bytes each; not in the repository).
+# Paths are relative to the heavy-output root (CORTEX_HEAVY_ROOT).
+0ac9068c16f85e45390545ec79070760b27d3925c241bc14bf974156705b5e2d  runs/R1_bars/checkpoints/ck_0500000.pt
+ac3121032e4e660f90d64f03ad4f6107ece412a5f8ed1e2c935e9e730c6d4321  runs/R2_pixels/checkpoints/ck_0500000.pt
+b7c693d1cb682d34a4f9e1b10921260ad7a4eb26851de467e42fc04519d7713b  runs/R2_pixels/checkpoints/ck_0600000.pt

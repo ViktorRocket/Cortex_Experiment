@@ -6,6 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "cortex"
 version = "0.1.0"
 description = "Clean-room rebuild of the cortex module (spec v1, 2026-12-15)"
+readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.12"
 dependencies = ["torch", "numpy", "pyyaml"]
 

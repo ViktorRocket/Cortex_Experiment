@@ -1,0 +1,56 @@
+Traceback (most recent call last):
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\scripts\train.py", line 16, in <module>
+    from cortex.harness.train import train
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\src\cortex\harness\train.py", line 18, in <module>
+    import torch
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\__init__.py", line 2787, in <module>
+    from torch import (
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\export\__init__.py", line 11, in <module>
+    from torch.fx.passes.infra.pass_base import PassResult
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\fx\passes\infra\__init__.py", line 1, in <module>
+    from . import pass_manager
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\fx\passes\infra\pass_manager.py", line 6, in <module>
+    from queue import Queue
+ImportError: cannot import name 'Queue' from 'queue' (D:\work_stuff\Cortex_Expperiment_clean_rework\scripts\queue.py)
+Traceback (most recent call last):
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\scripts\train.py", line 16, in <module>
+    from cortex.harness.train import train
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\src\cortex\harness\train.py", line 18, in <module>
+    import torch
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\__init__.py", line 2787, in <module>
+    from torch import (
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\export\__init__.py", line 11, in <module>
+    from torch.fx.passes.infra.pass_base import PassResult
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\fx\passes\infra\__init__.py", line 1, in <module>
+    from . import pass_manager
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\fx\passes\infra\pass_manager.py", line 6, in <module>
+    from queue import Queue
+ImportError: cannot import name 'Queue' from 'queue' (D:\work_stuff\Cortex_Expperiment_clean_rework\scripts\queue.py)
+Traceback (most recent call last):
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\scripts\train.py", line 16, in <module>
+    from cortex.harness.train import train
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\src\cortex\harness\train.py", line 18, in <module>
+    import torch
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\__init__.py", line 2787, in <module>
+    from torch import (
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\export\__init__.py", line 11, in <module>
+    from torch.fx.passes.infra.pass_base import PassResult
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\fx\passes\infra\__init__.py", line 1, in <module>
+    from . import pass_manager
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\fx\passes\infra\pass_manager.py", line 6, in <module>
+    from queue import Queue
+ImportError: cannot import name 'Queue' from 'queue' (D:\work_stuff\Cortex_Expperiment_clean_rework\scripts\queue.py)
+Traceback (most recent call last):
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\scripts\train.py", line 16, in <module>
+    from cortex.harness.train import train
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\src\cortex\harness\train.py", line 18, in <module>
+    import torch
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\__init__.py", line 2787, in <module>
+    from torch import (
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\export\__init__.py", line 11, in <module>
+    from torch.fx.passes.infra.pass_base import PassResult
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\fx\passes\infra\__init__.py", line 1, in <module>
+    from . import pass_manager
+  File "D:\work_stuff\Cortex_Expperiment_clean_rework\.venv\Lib\site-packages\torch\fx\passes\infra\pass_manager.py", line 6, in <module>
+    from queue import Queue
+ImportError: cannot import name 'Queue' from 'queue' (D:\work_stuff\Cortex_Expperiment_clean_rework\scripts\queue.py)

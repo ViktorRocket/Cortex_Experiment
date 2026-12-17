@@ -1,0 +1,247 @@
+die and parked arms ...
+frozen test of ck_0500000.pt ...
+seed 995 shown: 110/164 25/33 100/182 80/145  (106.0 st/s)
+seed 995 hidden: 101/566 104/543 114/544 105/566  (109.5 st/s)
+seed 996 shown: 106/159 37/45 101/205 100/197  (108.2 st/s)
+seed 996 hidden: 101/575 95/581 105/569 96/578  (112.6 st/s)
+seed 997 shown: 102/166 35/46 111/191 80/143  (110.9 st/s)
+seed 997 hidden: 108/554 108/541 101/556 95/574  (111.9 st/s)
+{
+ "verdict": {
+  "R1.1": true,
+  "R1.2": true,
+  "R1.3": true,
+  "R1.4": true,
+  "pass": true
+ },
+ "pooled": 0.5889021479713604,
+ "best_parked": 0.24220867208672087,
+ "z_vs_parked": 26.878254746606405,
+ "modules": [
+  {
+   "shown": 0.65,
+   "n_shown": 489,
+   "hidden": 0.183,
+   "n_hidden": 1695,
+   "shown_minus_hidden_pts": 46.742,
+   "z_shown_hidden": 20.118,
+   "upper": 0.73,
+   "lower": 0.562,
+   "n_upper": 256,
+   "n_lower": 233
+  },
+  {
+   "shown": 0.782,
+   "n_shown": 124,
+   "hidden": 0.184,
+   "n_hidden": 1665,
+   "shown_minus_hidden_pts": 59.787,
+   "z_shown_hidden": 15.361,
+   "upper": 0.678,
+   "lower": 0.877,
+   "n_upper": 59,
+   "n_lower": 65
+  },
+  {
+   "shown": 0.54,
+   "n_shown": 578,
+   "hidden": 0.192,
+   "n_hidden": 1669,
+   "shown_minus_hidden_pts": 34.806,
+   "z_shown_hidden": 16.04,
+   "upper": 0.402,
+   "lower": 0.675,
+   "n_upper": 286,
+   "n_lower": 292
+  },
+  {
+   "shown": 0.536,
+   "n_shown": 485,
+   "hidden": 0.172,
+   "n_hidden": 1718,
+   "shown_minus_hidden_pts": 36.379,
+   "z_shown_hidden": 16.288,
+   "upper": 0.273,
+   "lower": 0.83,
+   "n_upper": 256,
+   "n_lower": 229
+  }
+ ],
+ "aversion": [
+  -4.877765953540802,
+  -5.23207072019577,
+  -4.780874311923981,
+  -4.808122777938843
+ ],
+ "first_block_aversion": [
+  -8.60351276397705,
+  -11.062649726867676,
+  -7.56830358505249,
+  -6.555960655212402
+ ]
+}
+wrote reports\R1_bars_500000_judgement.json
+die and parked arms ...
+frozen test of ck_0500000.pt ...
+seed 995 shown: 138/461 147/434 124/488 149/447  (102.7 st/s)
+seed 995 hidden: 86/587 95/572 129/486 109/541  (104.2 st/s)
+seed 996 shown: 144/424 141/425 127/485 146/428  (103.1 st/s)
+seed 996 hidden: 108/556 108/551 122/496 109/516  (104.4 st/s)
+seed 997 shown: 142/431 151/404 129/466 138/444  (103.9 st/s)
+seed 997 hidden: 103/571 106/540 117/511 95/540  (106.0 st/s)
+{
+ "verdict": {
+  "R2.1": true,
+  "R2.2": true,
+  "pass": true,
+  "R2.2_any_module_reading": true
+ },
+ "pooled": 0.3140341015551808,
+ "best_parked": 0.24220867208672087,
+ "z_vs_parked": 8.503994621695817,
+ "modules": [
+  {
+   "shown": 0.322,
+   "n_shown": 1316,
+   "hidden": 0.173,
+   "n_hidden": 1714,
+   "shown_minus_hidden_pts": 14.891,
+   "z_shown_hidden": 9.541,
+   "upper": 0.0,
+   "lower": 0.668,
+   "n_upper": 681,
+   "n_lower": 635
+  },
+  {
+   "shown": 0.348,
+   "n_shown": 1263,
+   "hidden": 0.186,
+   "n_hidden": 1663,
+   "shown_minus_hidden_pts": 16.178,
+   "z_shown_hidden": 9.936,
+   "upper": 0.352,
+   "lower": 0.344,
+   "n_upper": 620,
+   "n_lower": 643
+  },
+  {
+   "shown": 0.264,
+   "n_shown": 1439,
+   "hidden": 0.246,
+   "n_hidden": 1493,
+   "shown_minus_hidden_pts": 1.759,
+   "z_shown_hidden": 1.092,
+   "upper": 0.364,
+   "lower": 0.166,
+   "n_upper": 715,
+   "n_lower": 724
+  },
+  {
+   "shown": 0.328,
+   "n_shown": 1319,
+   "hidden": 0.196,
+   "n_hidden": 1597,
+   "shown_minus_hidden_pts": 13.229,
+   "z_shown_hidden": 8.149,
+   "upper": 0.0,
+   "lower": 0.658,
+   "n_upper": 661,
+   "n_lower": 658
+  }
+ ],
+ "aversion": [
+  -3.3046670079231264,
+  -3.1399039745330812,
+  -2.478766840696335,
+  -3.4692952632904053
+ ],
+ "first_block_aversion": [
+  -25.49968910217285,
+  -14.358057975769043,
+  -13.833452224731445,
+  -12.566753387451172
+ ]
+}
+wrote reports\R2_pixels_500000_judgement.json
+die and parked arms ...
+frozen test of ck_0600000.pt ...
+seed 995 shown: 133/465 134/453 106/558 121/523  (102.5 st/s)
+seed 995 hidden: 111/531 108/565 89/599 116/533  (110.0 st/s)
+seed 996 shown: 139/466 124/488 110/536 99/578  (113.8 st/s)
+seed 996 hidden: 108/548 97/558 107/531 101/573  (106.5 st/s)
+seed 997 shown: 146/456 121/489 102/564 103/571  (102.6 st/s)
+seed 997 hidden: 102/560 92/578 105/548 109/537  (104.3 st/s)
+{
+ "verdict": {
+  "R2.1": true,
+  "R2.2": true,
+  "pass": true,
+  "R2.2_any_module_reading": true
+ },
+ "pooled": 0.23393525296892792,
+ "best_parked": 0.24220867208672087,
+ "z_vs_parked": -1.0661528791565007,
+ "modules": [
+  {
+   "shown": 0.301,
+   "n_shown": 1387,
+   "hidden": 0.196,
+   "n_hidden": 1639,
+   "shown_minus_hidden_pts": 10.552,
+   "z_shown_hidden": 6.732,
+   "upper": 0.001,
+   "lower": 0.619,
+   "n_upper": 713,
+   "n_lower": 674
+  },
+  {
+   "shown": 0.265,
+   "n_shown": 1430,
+   "hidden": 0.175,
+   "n_hidden": 1701,
+   "shown_minus_hidden_pts": 9.043,
+   "z_shown_hidden": 6.126,
+   "upper": 0.428,
+   "lower": 0.111,
+   "n_upper": 694,
+   "n_lower": 736
+  },
+  {
+   "shown": 0.192,
+   "n_shown": 1658,
+   "hidden": 0.179,
+   "n_hidden": 1678,
+   "shown_minus_hidden_pts": 1.242,
+   "z_shown_hidden": 0.922,
+   "upper": 0.384,
+   "lower": 0.001,
+   "n_upper": 826,
+   "n_lower": 832
+  },
+  {
+   "shown": 0.193,
+   "n_shown": 1672,
+   "hidden": 0.198,
+   "n_hidden": 1643,
+   "shown_minus_hidden_pts": -0.524,
+   "z_shown_hidden": -0.38,
+   "upper": 0.373,
+   "lower": 0.0,
+   "n_upper": 867,
+   "n_lower": 805
+  }
+ ],
+ "aversion": [
+  -3.8252405405044554,
+  -3.2855267763137816,
+  -2.407503771781921,
+  -3.4904247641563417
+ ],
+ "first_block_aversion": [
+  -25.49968910217285,
+  -14.358057975769043,
+  -13.833452224731445,
+  -12.566753387451172
+ ]
+}
+wrote reports\R2_pixels_600000_judgement.json

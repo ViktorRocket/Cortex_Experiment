@@ -1,0 +1,9 @@
+2026-12-16 00:52:20 run: scripts/train.py --plan configs/r1_bars.yaml
+2026-12-16 00:52:21 R1_bars: exit code 1; resuming from the last checkpoint (attempt 1/3)
+2026-12-16 00:52:51 run: scripts/train.py --plan configs/r1_bars.yaml --resume
+2026-12-16 00:52:53 R1_bars: exit code 1; resuming from the last checkpoint (attempt 2/3)
+2026-12-16 00:53:23 run: scripts/train.py --plan configs/r1_bars.yaml --resume
+2026-12-16 00:53:24 R1_bars: exit code 1; resuming from the last checkpoint (attempt 3/3)
+2026-12-16 00:53:54 run: scripts/train.py --plan configs/r1_bars.yaml --resume
+2026-12-16 00:53:55 R1_bars: exit code 1; resuming from the last checkpoint (attempt 4/3)
+2026-12-16 00:54:25 R1_bars: gave up after 3 resumes

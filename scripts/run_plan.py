@@ -9,13 +9,14 @@ Usage: python scripts/run_plan.py   (launch it detached; it logs to runs/queue.l
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 PY = sys.executable
-HEAVY = Path(r"D:\work_stuff\Cortex_Expperiment_2_heavy_stuff\clean_rework\runs")
+HEAVY = Path(os.environ.get("CORTEX_HEAVY_ROOT", r"D:\work_stuff\Cortex_Expperiment_2_heavy_stuff\clean_rework")) / "runs"
 LOG = Path("runs/queue.log")
 STOP = Path("runs/QUEUE_STOP")
 

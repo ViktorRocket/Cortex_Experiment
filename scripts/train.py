@@ -8,6 +8,7 @@ Stop cleanly: create the file runs/<name>/STOP (checked every 100 steps).
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 import yaml
@@ -15,7 +16,8 @@ import yaml
 from cortex.config import load_config
 from cortex.harness.train import train
 
-HEAVY_ROOT = Path(r"D:\work_stuff\Cortex_Expperiment_2_heavy_stuff\clean_rework")
+# Where checkpoints and traces go (about 25 GB for R1 + R2). Set CORTEX_HEAVY_ROOT to move it.
+HEAVY_ROOT = Path(os.environ.get("CORTEX_HEAVY_ROOT", r"D:\work_stuff\Cortex_Expperiment_2_heavy_stuff\clean_rework"))
 
 
 def main():

@@ -1,0 +1,11 @@
+2026-12-16 00:54:56 run: scripts/train.py --plan configs/r1_bars.yaml
+2026-12-16 11:04:42 R1_bars: finished (ck_0500000.pt)
+2026-12-16 11:04:42 run: scripts/judge.py --run R1_bars --mark R1 --ckpt-step 500000
+2026-12-16 11:41:51 judge exit code 0
+2026-12-16 11:41:51 run: scripts/train.py --plan configs/r2_pixels.yaml
+2026-12-16 23:56:55 R2_pixels: finished (ck_0600000.pt)
+2026-12-16 23:56:55 run: scripts/judge.py --run R2_pixels --mark R2 --ckpt-step 500000
+2026-12-17 00:36:16 judge exit code 0
+2026-12-17 00:36:16 run: scripts/judge.py --run R2_pixels --mark R2 --ckpt-step 600000 --aversion-from 505000 --aversion-to 600000
+2026-12-17 01:14:34 judge exit code 0
+2026-12-17 01:14:34 queue finished
