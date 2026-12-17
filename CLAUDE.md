@@ -26,6 +26,7 @@
   - `judge.py`: section 7 marks.
 - `scripts/`: `calibrate_env.py`, `train.py`, `judge.py`, `run_plan.py` (the R1 → R2 queue).
 - `configs/`: run plans (`r1_bars.yaml`, `r2_pixels.yaml`).
+- `demo/`: `record.py` (a frozen module playing, saved per step) and `render.py` (the video in `docs/media/`; numpy and matplotlib only).
 
 ## Commands
 - Python: `.venv/Scripts/python.exe` (3.12.8, torch 2.11.0+cu128).
@@ -35,3 +36,5 @@
 - Stop a run cleanly: create `runs/<name>/STOP`.
 - Judge: `.venv/Scripts/python.exe scripts/judge.py --run R1_bars --mark R1 --ckpt-step 500000`.
 - The GPU holds one training run at a time next to the desktop: run them one after the other.
+- Demo: `.venv/Scripts/python.exe demo/record.py`, then `demo/render.py`.
+  - The render needs ffmpeg. On this machine it is the imageio-ffmpeg binary in `C:\Users\Admin\_Python\Cortical_experiment_rework\.venv`, passed through the `FFMPEG` environment variable.

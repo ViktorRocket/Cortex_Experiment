@@ -2,6 +2,11 @@
 
 By Viktor Rzhaksynskyi ([@ViktorRocket](https://github.com/ViktorRocket)).
 
+<p align="center">
+  <a href="docs/media/pong_cells_bars.mp4"><img src="docs/media/pong_cells_bars.gif" width="100%" alt="One frozen module playing Pong on DishBrain-style bars. Panels: the game, the button vote, the shared com string, every cell's activity scrolling over the last 20 seconds, one actor cell's 100 units, ball and paddle height, and the module's internal drive R. A miss turns its screen to noise; every group's activity jumps and the drive drops."></a>
+</p>
+<p align="center"><sub>One module of run R1, frozen after 500k steps, on a serve stream it has never seen. This is a 10 s excerpt. The <a href="docs/media/pong_cells_bars.mp4">full 86 s video</a> also explains what you're seeing, gives the module's frozen-test score, and says how the clip was chosen (by a rule, not by eye).</sub></p>
+
 **A self-organising, mostly predictive module that learns to play Pong from nothing but its own prediction errors. There is no score, no reward and no labels.** It was rebuilt in a clean room from a written specification, and it reproduced the original system's results.
 
 - **Version 0.1** (2026-12-17) shows the base functionality.
@@ -333,6 +338,22 @@ $env:CORTEX_HEAVY_ROOT = "E:\cortex_heavy"
   - The plug-out switches (`outlook`, `f_gain`, `homeostasis`, `pause_frames`, `show_junk`) are there for the next experiments.
 - **Light outputs** go to `runs/<name>/`, and judgements to `reports/`.
 
+### The demo video
+
+```powershell
+.venv/Scripts/python.exe -m pip install -e .[demo]      # matplotlib and imageio-ffmpeg, only for the video
+.venv/Scripts/python.exe demo/record.py                # 8,000 frozen steps of the typical R1 module, about 1.5 min on the GPU
+.venv/Scripts/python.exe demo/render.py                # docs/media/pong_cells_bars.mp4 and .gif
+```
+
+- **The recorder** loads the checkpoint exactly as the frozen test does.
+  - It plays a serve stream used neither in training nor in testing (env seed 2026).
+  - It saves the module's whole com string at every step.
+- **The renderer** draws only what was recorded. It needs neither torch nor the module.
+- **Choosing by rule.** Both the module and the clip are chosen by rule, not picked by eye:
+  - the module is the one whose frozen-test score is closest to the 4 modules' pooled score;
+  - the clip is the 120 s of game time whose hit rate is closest to the whole recording's.
+
 ## Repository layout
 
 | Path | What it holds |
@@ -344,6 +365,8 @@ $env:CORTEX_HEAVY_ROOT = "E:\cortex_heavy"
 | `src/cortex/module/comstring.py`, `wiring.py`, `cells.py`, `adam.py` | Shared machinery: the string, the genome, batched cells and batched Adam |
 | `src/cortex/harness/` | Training runner, frozen test, calibration, junk-aversion measure, the fixed pass marks |
 | `scripts/` | Command-line entry points |
+| `demo/` | Record a frozen module playing, and render the demo video |
+| `docs/media/` | The demo video and its GIF excerpt |
 | `configs/` | The two run plans |
 | `tests/` | Environment rules, step-cycle timing, gradient boundaries, checkpoint round trip |
 | `SPEC_todo/` | The specification and the project's intentions |

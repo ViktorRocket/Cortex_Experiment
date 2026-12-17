@@ -123,6 +123,23 @@ The queue was launched detached on 2026-12-16 at 00:55.
 - README, MIT license, CITATION.cff, and SHA-256 hashes of the three judged checkpoints (`reports/checkpoints.sha256`).
 - **Harness only:** `scripts/train.py`, `judge.py` and `run_plan.py` now take the heavy-output root from the environment variable `CORTEX_HEAVY_ROOT`, defaulting to the same folder as before, so the repository runs on other machines. No result changes.
 
+### Demo video (2026-12-17, after v0.1 was tagged)
+- **The scripts:** `demo/record.py` and `demo/render.py`. The output is `docs/media/pong_cells_bars.mp4` (86 s, 1920 × 1080, 40 fps, 2× game speed) plus a 10 s GIF for the README.
+- **First break in the clean room, at the user's request.** The look and layout were taken from the original work. These were the first original-work files opened in this rebuild:
+  - the development animation, `demo/animate.py`, and its helper `demo/development.py`;
+  - the Pong video, `videos/demo/pong_cells_dish.mp4`.
+  - All three are visualisation.
+  - `development.py` does call into the original module, so some of its class and attribute names were seen. No module source file was opened.
+  - v0.1 was tagged before any of this, so its claim to be a rebuild from the spec alone stands.
+- **Recording:**
+  - the R1 checkpoint at 500k, loaded as in the frozen test, with learning off;
+  - module 3, chosen by rule: its frozen score, 54.0%, is closest to the pooled 58.9%;
+  - env seed 2026, which was used neither in training nor in the frozen test;
+  - 8,000 steps: 59 hits, 31 misses, so 65.6% of arrivals.
+- **The clip:** 2,400 steps from step 4,838, chosen by rule: it starts where play resumes and has the hit rate closest to the whole recording (65.5% against 65.6%).
+- **The A cell shown:** cell 27, chosen by rule: its own vote matches the pressed button most often (70%).
+- **Tools:** the user installed matplotlib in `.venv`. ffmpeg was the imageio-ffmpeg binary already on this machine, named through the `FFMPEG` environment variable.
+
 ### Open for the user (from spec 10b)
 - R2 mark 2: confirm "3 of 4 modules".
 - Section 1, item 3, "after a brief attractive phase": section 7 doesn't test it. The judgement reports the first 5k block's aversion, which was already strongly negative in the smoke runs, as in the references.
