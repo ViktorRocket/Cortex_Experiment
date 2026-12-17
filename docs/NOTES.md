@@ -140,6 +140,24 @@ The queue was launched detached on 2026-12-16 at 00:55.
 - **The A cell shown:** cell 27, chosen by rule: its own vote matches the pressed button most often (70%).
 - **Tools:** the user installed matplotlib in `.venv`. ffmpeg was the imageio-ffmpeg binary already on this machine, named through the `FFMPEG` environment variable.
 
+### Noise figures (2026-12-17, post hoc)
+- **Why:** the user asked for the noise's effect as still images, less jittery than the video, which follows one module through 31 misses.
+- **The script:** `demo/noise_figures.py` writes `docs/media/noise_groups.png`, `noise_drive.png` and `noise_training.png`. Harness-side only: nothing in the module changed.
+- **Frozen recording:**
+  - the R1 checkpoint at 500k, loaded as in the frozen test, all 4 modules;
+  - env seeds 2026–2028 (used neither in training nor in the frozen test), 8,000 steps each, the checkpoint restored afresh for each seed;
+  - 705 hits and 295 misses. Module 2 misses rarely (6, 7 and 4 per stream), so it adds mostly hits.
+  - The cache is `HEAVY_ROOT/demo/noise_frozen_R1_bars_500000.npz`. A second recording, made to store the events too, gave the same counts: the recording is deterministic.
+- **Units:**
+  - activity = mean |z| of a cell's 16 output lines, z against that line's calm mean and SD (≥ 60 steps after the last miss, as in 6.3), averaged over the group, minus the group's calm mean;
+  - R, C and P in SD of calm play;
+  - training R is z-scored within each 5,000-step block of 400–500k, as the measure does.
+- **The later hump (dip, for R and P) after a miss is the next serve,** checked in the data, not assumed:
+  - after a miss the ball reaches the paddle again after a median of 2.35 s;
+  - that arrival is missed 39% of the time on bars and 72% on pixels (training, 400–500k), and 40% frozen;
+  - after a hit the next arrival is about 5.7 s away, outside the window.
+- **Seen, not explained:** on pixels R sags to about −2 SD around contact on hits as well. Bars don't show this. It narrows the measured aversion on pixels (−2.5 to −3.5 against −4.8 to −5.2 on bars).
+
 ### Open for the user (from spec 10b)
 - R2 mark 2: confirm "3 of 4 modules".
 - Section 1, item 3, "after a brief attractive phase": section 7 doesn't test it. The judgement reports the first 5k block's aversion, which was already strongly negative in the smoke runs, as in the references.

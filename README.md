@@ -5,7 +5,7 @@ By Viktor Rzhaksynskyi ([@ViktorRocket](https://github.com/ViktorRocket)).
 <p align="center">
   <a href="docs/media/pong_cells_bars.mp4"><img src="docs/media/pong_cells_bars.gif" width="100%" alt="One frozen module playing Pong on DishBrain-style bars. Panels: the game, the button vote, the shared com string, every cell's activity scrolling over the last 20 seconds, one actor cell's 100 units, ball and paddle height, and the module's internal drive R. A miss turns its screen to noise; every group's activity jumps and the drive drops."></a>
 </p>
-<p align="center"><sub>One module of run R1, frozen after 500k steps, on a serve stream it has never seen. This is a 10 s excerpt. The <a href="docs/media/pong_cells_bars.mp4">full 86 s video</a> also explains what you're seeing, gives the module's frozen-test score, and says how the clip was chosen (by a rule, not by eye).</sub></p>
+<p align="center"><sub>One module of run R1, frozen after 500k steps, on a serve stream it has never seen. This is a 10 s excerpt. The <a href="docs/media/pong_cells_bars.mp4">full 86 s video</a> also explains what you're seeing, gives the module's frozen-test score, and says how the clip was chosen (by a rule, not by eye). The same moments averaged over many events, without the jitter, are in <a href="#what-the-noise-does-averaged-over-many-events">What the noise does</a>.</sub></p>
 
 **A self-organising, mostly predictive module that learns to play Pong from nothing but its own prediction errors. There is no score, no reward and no labels.** It was rebuilt in a clean room from a written specification, and it reproduced the original system's results.
 
@@ -210,6 +210,38 @@ Limits:
 
 The full comparison is in [reports/pause_report.md](reports/pause_report.md).
 
+### What the noise does, averaged over many events
+
+The video follows one module for 400 seconds, so its curves are jittery. The three figures below average the same moments over hundreds to thousands of hits and misses, with 95% confidence bands. They are descriptive and post hoc: they were made after the runs were judged, and the marks are the tables above. The script is `demo/noise_figures.py`.
+
+**How to read them:**
+- **Time 0** is the ball reaching the paddle. After a miss, the screen is noise for the next second (shaded red). After a hit, the game simply goes on.
+- **Units:** distance from calm play, in standard deviations (SD). Calm play means 60 or more steps after the last miss, as in the junk-aversion measure[\*](#junk-aversion). 0 is an ordinary moment of play.
+- **A group's activity** is how far its cells' output lines are from their calm levels, averaged over the group.
+
+<p align="center"><img src="docs/media/noise_groups.png" width="100%" alt="Six panels, one per group (P1, P2, P3, F, V, A): activity around a hit and around a miss. During the second of noise after a miss every group's activity jumps, most in P1 (about 6 SD), and it returns when the court comes back. A hit gives a small peak at contact."></p>
+
+**Every group, frozen.** All 4 R1 modules at 500k, learning off, on 3 serve streams none of them had seen: 705 hits and 295 misses.
+- **The noise reaches every group.** The most is in P1, the sheet that looks at the screen (about 6 SD). It is less further in: P2, P3 and V about 1.2–1.8 SD, F about 0.75 SD, A about 0.6 SD.
+- **The sensory sheets switch on and off with the noise. The deeper cells lag.** A, the cells that press the buttons, climbs through the whole second instead of jumping. V and A take about half a second to settle once the court is back.
+- **A hit has its own, smaller signature.** The deeper sensory sheets, P2 and P3, peak at contact and settle within half a second.
+- **The later hump after a miss is the next serve.** The ball is re-served at once and arrives about 2.3 s later, and 40% of those arrivals are missed too.
+
+<p align="center"><img src="docs/media/noise_drive.png" width="100%" alt="Three panels: the drive R, curiosity C and predictability P around a hit and a miss. During the noise P falls to about minus 20 SD and R to about minus 4 to minus 5 SD; curiosity jumps at the start of the noise and fades; R and C spike when the court returns."></p>
+
+**The drive, frozen.** The same events. R is the module's internal drive[\*](#the-drive), the mix of curiosity C and predictability P.
+- **Predictability collapses for the whole second:** about −20 SD. F cannot predict noise.
+- **R drops** to about −6.7 SD on the first noise frame and stays at about −4 to −5 SD until the noise ends.
+- **Curiosity jumps when the noise starts** (about +1.7 SD) and fades to near calm within the second. The modules are frozen, so this fade is their state settling, not learning.
+- **When the court returns, curiosity and R spike** for a step or two (about +4.7 and +4 SD): F's members briefly disagree about the returning court.
+
+<p align="center"><img src="docs/media/noise_training.png" width="100%" alt="Two panels, bars and pixels: R in training over 400k to 500k steps around a hit and a miss, per module and pooled. After a miss R sits about 3 to 5 SD below calm for the judged second on bars and about 4 SD below on pixels; after a hit it stays near calm on bars and sags to about minus 2 SD on pixels."></p>
+
+**Junk aversion in training, as the marks see it.** R over 400–500k steps, the window that marks R1.4 and R2.2 judge: 2,765 hits and 1,614 misses on bars, 1,516 hits and 4,688 misses on pixels. Thin lines are single modules, and the 4 lie close together.
+- **The same shape as frozen:** a drop on the first noise frame, a floor through the second, and a short spike when the court returns.
+- **Bars:** after a miss, R slides from about −3 to −5 SD through the judged second. After a hit it stays near calm.
+- **Pixels:** after a miss, R sits at about −4 SD. But R also sags around contact on hits (to about −2 SD), which bars do not show. That narrows the gap the mark measures: about −3 SD on pixels, against about −5 on bars.
+
 ---
 
 ## How it works: the actors, and where they live
@@ -354,6 +386,15 @@ $env:CORTEX_HEAVY_ROOT = "E:\cortex_heavy"
   - the module is the one whose frozen-test score is closest to the 4 modules' pooled score;
   - the clip is the 120 s of game time whose hit rate is closest to the whole recording's.
 
+The noise figures:
+
+```powershell
+.venv/Scripts/python.exe demo/noise_figures.py           # 3 x 8,000 frozen steps of all 4 R1 modules (about 4 min on the GPU), then the 3 figures
+.venv/Scripts/python.exe demo/noise_figures.py --replot  # redraw from the cached recording
+```
+
+- **The training figure** reads the R1 and R2 training traces, which live under `CORTEX_HEAVY_ROOT` and are not in this repository.
+
 ## Repository layout
 
 | Path | What it holds |
@@ -365,8 +406,8 @@ $env:CORTEX_HEAVY_ROOT = "E:\cortex_heavy"
 | `src/cortex/module/comstring.py`, `wiring.py`, `cells.py`, `adam.py` | Shared machinery: the string, the genome, batched cells and batched Adam |
 | `src/cortex/harness/` | Training runner, frozen test, calibration, junk-aversion measure, the fixed pass marks |
 | `scripts/` | Command-line entry points |
-| `demo/` | Record a frozen module playing, and render the demo video |
-| `docs/media/` | The demo video and its GIF excerpt |
+| `demo/` | Record a frozen module playing, render the demo video, and draw the noise figures |
+| `docs/media/` | The demo video, its GIF excerpt, and the noise figures |
 | `configs/` | The two run plans |
 | `tests/` | Environment rules, step-cycle timing, gradient boundaries, checkpoint round trip |
 | `SPEC_todo/` | The specification and the project's intentions |
