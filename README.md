@@ -5,9 +5,13 @@ By Viktor Rzhaksynskyi ([@ViktorRocket](https://github.com/ViktorRocket)).
 **A self-organising, mostly predictive module that learns to play Pong from nothing but its own prediction errors. There is no score, no reward and no labels.** It was rebuilt in a clean room from a written specification, and it reproduced the original system's results.
 
 - **Version 0.1** (2026-12-17) shows the base functionality.
-- **On DishBrain-style bars** (a precooked input), 4 independent modules learn to return the ball far more often than a fair die or any parked paddle.
-- **On raw pixels** they learn to use the ball.
-- **On both screens**, the screen of random pixels shown after a miss becomes aversive to the module, as measured by its own internal drive.
+- **On DishBrain-style bars[\*](#the-two-screens-pixels-and-bars)** (a precooked input), 4 independent modules learn to return the ball far more often than a fair die or any parked paddle[\*](#measuring-play-fresh-serves-and-the-frozen-test).
+- **On raw pixels[\*](#the-two-screens-pixels-and-bars)** they learn to use the ball.
+- **On both screens**, the junk[\*](#after-a-miss-the-junk) (pure noise, shown after a miss) becomes aversive to the module, as measured by its own internal drive[\*](#junk-aversion).
+
+**About the asterisks.** A term followed by an asterisk, like junk[\*](#after-a-miss-the-junk), is shorthand. Each one stands for an exact procedure, and the asterisk links to it in [The world, spelled out](#the-world-spelled-out).
+- "Junk" or "bars" sounds like a small detail. Each is a rule that had to be pinned to the step, tested and calibrated before any module ran.
+- The short word hides that work. It doesn't mean the work wasn't done.
 
 ---
 
@@ -51,11 +55,114 @@ Suppose an artificial module learns by the same kind of local rules as the tissu
 
 ---
 
+## The world, spelled out
+
+Everything below is fixed in section 3 of [the spec](SPEC_todo/cortex_clean_room_spec.md), down to the order of operations within one step. Off-by-one differences there change the results.
+
+### The game
+
+- **One step is one frame:** an 84 × 84 greyscale image, with values from 0 to 1.
+- **The paddle:** 2 px wide and 8 px tall, on the left edge.
+  - The module has three buttons: up (3 px), down (3 px) and stay.
+  - A button moves the paddle on the same step.
+- **The ball:** 2 × 2 px, always moving at 2 px per step.
+  - It bounces off the top, bottom and right walls.
+  - A serve takes about 20–40 steps to reach the paddle.
+- **The serve:** from the centre of the court, towards the paddle, at a random angle of 20–60° up or down.
+- **A hit** happens when the ball's rows overlap the paddle's rows while the ball is in the paddle's column. That is checked on each of the 1–3 steps it spends there, and the paddle may move in between.
+- **The return angle (active Pong):** where the ball meets the paddle sets the angle it leaves at.
+  - The centre of the paddle sends it out at a shallow 20°.
+  - An edge sends it out at a steep 60°.
+  - Nothing goes out shallower than 20°.
+
+### The two screens: pixels and bars
+
+- **Pixels (raw):** the paddle and the ball in white on black. That is 20 lit pixels out of 7,056; everything else is 0.
+- **Bars (precooked: the DishBrain-style input):**
+  - The screen is cut into 8 horizontal bands of 10 rows each, and exactly one band is lit.
+  - **Which band** says where the ball is relative to the paddle's centre.
+    - The boundaries are at 0, ±5, ±12.5 and ±25 px, so the bands are finest near the paddle.
+    - The two middle bands mean "the paddle would meet the ball now".
+  - **How bright** the band is says how near the ball is: 0.1 at the far wall, 1.0 at the paddle.
+  - The paddle itself isn't drawn.
+  - This hands the module the one relation it needs, "the ball is above or below me, and coming soon". That is why bars are labelled precooked. DishBrain's electrodes did the same job for the neurons.
+- **Hidden (test only):** for the "hidden" arm of the frozen test, the ball is removed from the pixel screen and the bars screen goes all black.
+  - Everything else stays exactly the same: physics, hits, misses and junk.
+  - The module never sees a hidden screen in training.
+
+### After a miss: the junk
+
+"Junk" is the noise insertion. It is the whole of the feedback the game gives.
+- **What it is:** each of the 7,056 pixels is set to 0 or 1 by a fair coin flip, drawn fresh on every frame.
+  - That is maximal-entropy noise. There is nothing in it to predict, and nothing to learn except that it is unpredictable.
+- **How long:** 20 frames. During those 20 steps the game is frozen.
+  - The buttons don't move the paddle.
+  - The module's record of which button it pressed still updates.
+- **What comes after:** the ball has already been re-served. When the noise ends, the court reappears with the new serve at the centre and the paddle where it was at the miss.
+- **What a hit gets:** nothing. Play simply continues.
+  - DishBrain also gave a short predictable stimulus after a hit; this setup doesn't.
+  - The junk is the only event in the game the module could find unpleasant.
+  - Nothing tells the module that a miss is bad. Whether the junk becomes unpleasant is left entirely to the module's own prediction machinery.
+- **The coin flips** come from their own random generator, which draws on every step whether the junk is shown or not.
+  - So the serves are identical with or without the junk.
+  - That is what makes a "silent" control possible later: the same pause and the same serves, without the noise.
+
+### What the module receives
+
+Each step the module receives the frame and the button it actually pressed, as 3 numbers. Nothing else.
+- **Not:** the score, whether it hit or missed, or the ball's position as a number.
+- **The harness:** it records all of those, for judging only, and never feeds any of them back.
+
+### Measuring play: fresh serves and the frozen test
+
+- **Arrival:** the ball reaching the paddle's column, whether it is a hit or a miss.
+- **Fresh serve:** the first arrival after a miss.
+  - Only fresh serves are counted.
+  - Their path is set by the random serve, not by how the module hit the ball before, so a module can't inflate its score by setting up easy returns for itself.
+- **Frozen test:** the checkpoint is loaded and all learning is switched off.
+  - It plays on 3 serve sequences never used in training, for 40,000 steps each.
+  - It plays in four arms:
+    - **shown:** the normal screen;
+    - **hidden:** the ball or bars blanked out, which tests whether the module uses what it sees;
+    - **die:** a fair die pressing random buttons;
+    - **parked:** 108 parked paddles, 27 fixed heights × 4. Each one holds its height and never reacts.
+- **Best parked paddle:** for each sequence, the height is chosen on the other two and scored on this one.
+  - A parked paddle still returns some serves: the best height gets 24%.
+  - The serve geometry never brings a fresh serve to mid-court height, so a paddle parked in the middle returns none at all.
+- **The comparisons:** "Above the parked paddle" and "shown minus hidden" both use a two-proportion z-test.
+
+### Junk aversion
+
+This is measured on the module's own drive R, which the harness logs during training and never feeds back.
+- **The comparison:** average R over the 20 steps from a miss (the junk) is compared with average R over the 20 steps from a hit.
+- **The units:** standard deviations of R during calm play, at least 60 steps after the last miss.
+- **When:** it is computed in blocks of 5,000 steps. The pass mark uses 400–500k.
+- **What it means:** below −1 SD means that, by the module's own measure, the junk is clearly worse than a hit.
+
+### What the shorthand hides
+
+- **The environment is calibrated before any module plays.**
+  - A fair die must return 13.7 ± 1.5% of fresh serves.
+  - Each parked height must land within 2 points of the reference curve.
+  - Mid-court parked paddles must return exactly 0%.
+  - A paddle that follows the ball must return 100%.
+  - The results are in [reports/calibration.json](reports/calibration.json).
+- **A loophole was closed.** An earlier version of the game let a paddle parked in a corner keep endless rallies going: 67% bounced, with rallies of 170+. A predictability-seeking module farmed that. Active Pong closed it: the return angle depends on where the ball hits, never goes shallower than 20°, and the paddle is 8 px tall.
+- **Tests pin the rules:**
+  - the pause;
+  - the serves being independent of the junk;
+  - the hit rule across several steps;
+  - the court's mirror symmetry;
+  - the screens;
+  - the fresh-serve count.
+
+---
+
 ## What v0.1 shows
 
 Two runs. The pass marks were fixed in the spec *before* either run (spec section 7).
-- **Frozen test:** learning off, on unseen serve seeds 995–997, 40,000 steps per arm per seed.
-- **What is counted:** fresh serves only, meaning the first ball after each new serve, with an exact contact rule.
+- **Frozen test[\*](#measuring-play-fresh-serves-and-the-frozen-test):** learning off, on unseen serve seeds 995–997, 40,000 steps per arm per seed.
+- **What is counted:** fresh serves[\*](#measuring-play-fresh-serves-and-the-frozen-test) only, meaning the first ball after each new serve, with an exact contact rule.
 - **Old reference:** the original system's run with the same configuration.
 
 ### R1: bars + junk (precooked input), 500k steps. Passes all 4 marks
@@ -63,11 +170,11 @@ Two runs. The pass marks were fixed in the spec *before* either run (spec sectio
 | Mark | Needed | v0.1 rebuild | Old reference |
 |---|---|---|---|
 | Fresh serves returned, 4 modules pooled | ≥ 47.3% and above the best parked paddle (z > 3) | **58.9%** (n 1,676), z 26.9 against the parked paddle's 24.2% | 57.3% (n 2,702) |
-| Uses the ball (shown − hidden, z > 3) | 3 of 4 modules | **4 of 4** (z 15–20) | shown 48–66%, hidden 17–21% |
+| Uses the ball (shown − hidden[\*](#the-two-screens-pixels-and-bars), z > 3) | 3 of 4 modules | **4 of 4** (z 15–20) | shown 48–66%, hidden 17–21% |
 | At least 35% in each half of the court | 3 of 4 modules | **3 of 4** | 4 of 4 |
-| Junk aversion below −1 SD (400–500k) | 3 of 4 modules | **4 of 4** (−4.8 to −5.2) | −4.5 to −5.3 |
+| Junk aversion[\*](#junk-aversion) below −1 SD (400–500k) | 3 of 4 modules | **4 of 4** (−4.8 to −5.2) | −4.5 to −5.3 |
 
-- **Baselines:**
+- **Baselines[\*](#measuring-play-fresh-serves-and-the-frozen-test):**
   - a fair die returns 14.4%;
   - the best parked paddle, chosen out of sample, returns 24.2%;
   - a parked paddle in mid-court returns 0%.
